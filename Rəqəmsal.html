@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rəqəmsal Maraqlar - Bordo Qeydiyyat</title>
+    <style>
+        /* --- Rəng Palitrası: Bordo (#800020) və Ağ (#ffffff) --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4; /* Açıq Boz Fon */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 480px;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #800020; /* Bordo Başlıq */
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1em;
+            border-bottom: 2px solid #800020; /* Bordo Xətt */
+            padding-bottom: 10px;
+        }
+        /* --- Form Elementləri --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #800020; /* Bordo Vurğu */
+            box-shadow: 0 0 8px rgba(128, 0, 32, 0.4); 
+            outline: none;
+        }
+        /* --- Göndərmə Düymələri --- */
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        .action-button {
+            flex-grow: 1;
+            padding: 15px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+        }
+        #whatsapp-btn {
+            background-color: #800020; /* Bordo Rəng */
+        }
+        #whatsapp-btn:hover {
+            background-color: #66001a; 
+            transform: translateY(-1px);
+        }
+        #email-btn {
+            background-color: #3f51b5; /* Mavi (Email üçün kontrast rəng) */
+        }
+        #email-btn:hover {
+            background-color: #303f9f;
+            transform: translateY(-1px);
+        }
+        /* --- Əlaqə Məlumatı --- */
+        .contact-info {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+        .contact-info strong {
+            color: #800020; 
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Rəqəmsal Maraqlar</h1>
+    <p class="subtitle">Bordo Edition | Sizin Peşəkar Biliklər Platformanız</p>
+
+    <form id="registrationForm" onsubmit="return false;"> 
+        <div class="form-group">
+            <label for="fullname">Ad və Soyadınız:</label>
+            <input type="text" id="fullname" placeholder="Adınızı və soyadınızı daxil edin" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Əlaqə nömrəniz:</label>
+            <input type="tel" id="phone" placeholder="050 / 051 / 055 formatında" required>
+        </div>
+
+        <div class="form-group">
+            <label for="course">Öyrənmək İstədiyiniz Modul:</label>
+            <select id="course" required>
+                <option value="">Zəhmət olmasa, seçiminizi edin...</option>
+                <option value="Kompüter (Sıfırdan Tədris)">Kompüter (Sıfırdan Tədris)</option>
+                <option value="Ofis Proqramları">Ofis Proqramları (Word, Excel, PowerPoint)</option>
+                <option value="Canva Dizayn">Canva Dizayn</option>
+                <option value="SMM">SMM (Sosial Media Marketinq)</option>
+                <option value="Tam Paket">Tam Peşəkar Paket</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Əlavə Qeyd və ya Suallarınız:</label>
+            <textarea id="notes" rows="3" placeholder="Sizə uyğun vaxt, suallarınız..."></textarea>
+        </div>
+
+        <div class="button-group">
+            <button type="button" class="action-button" id="whatsapp-btn" onclick="sendData('whatsapp')">
+                Qeydiyyatı WhatsApp ilə Göndər
+            </button>
+            <button type="button" class="action-button" id="email-btn" onclick="sendData('email')">
+                Qeydiyyatı Gmail ilə Göndər
+            </button>
+        </div>
+        
+    </form>
+
+    <div class="contact-info">
+        Qeydiyyat nömrəsi: <strong>051 748 34 49</strong><br>
+        Email: <strong>nazozturkk20@gmail.com</strong>
+    </div>
+</div>
+
+<script>
+    const RECIPIENT_EMAIL = 'nazozturkk20@gmail.com';
+    const RECIPIENT_PHONE = '994517483449'; // 051 748 34 49
+
+    function getFormData() {
+        const name = document.getElementById('fullname').value;
+        const phone = document.getElementById('phone').value;
+        const courseElement = document.getElementById('course');
+        const courseText = courseElement.options[courseElement.selectedIndex].text;
+        const notes = document.getElementById('notes').value;
+
+        // Təmizlik yoxlaması
+        if(name === "" || phone === "" || courseElement.value === "") {
+            alert("Zəhmət olmasa, Ad, Nömrə və Dərs seçimini doldurun!");
+            return null;
+        }
+
+        return { name, phone, courseText, notes };
+    }
+
+    function sendData(method) {
+        const data = getFormData();
+        if (!data) return;
+
+        const { name, phone, courseText, notes } = data;
+
+        // Mətnin hazırlanması (həm email, həm WhatsApp üçün)
+        const message = `Salam, Mən ${name}, Rəqəmsal Maraqlar kursuna yazılmaq istəyirəm!%0A%0A👤 Ad Soyad: ${name}%0A📞 Əlaqə: ${phone}%0A📚 Seçilən Dərs: ${courseText}%0A📝 Qeyd: ${notes}`;
+
+        if (method === 'whatsapp') {
+            const whatsappUrl = `https://wa.me/${RECIPIENT_PHONE}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        } else if (method === 'email') {
+            // Email üçün Subyekti və Body hissəsini hazırlayırıq
+            const emailSubject = `Rəqəmsal Maraqlar: Yeni Qeydiyyat (${name})`;
+            
+            // Mailto formatında boşluqlar və sətir sonları fərqli kodlanır
+            const emailBody = `Ad Soyad: ${name}\nƏlaqə: ${phone}\nSeçilən Dərs: ${courseText}\nQeyd: ${notes}`;
+
+            const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // İstifadəçinin mail proqramını açır
+            window.open(mailtoUrl, '_blank');
+        }
+    }
+</script>
+
+</body>
+</html>
